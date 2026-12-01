@@ -1,0 +1,46 @@
+﻿Title,Company,Location,Level,Skills,Salary
+AI Engineer,Northwind Data,Ankara,Mid-Level,"Python, AI, Azure, Docker, Linux","$55,000"
+Backend Engineer,CloudNest,Berlin,Mid-Level,"Python, FastAPI, PostgreSQL, AWS","$95,000"
+Junior Data Analyst,Bytecraft,Hamburg,Junior,"Python, SQL, Git",
+Backend Engineer,Skyline Apps,Vienna,Mid-Level,"Python, FastAPI, PostgreSQL, Docker, AWS",
+.NET Developer,Skyline Apps,Zurich,Mid-Level,"C#, Azure, SQL, Linux","€87,500"
+Senior Full Stack Developer,CloudNest,Remote,Senior,"JavaScript, TypeScript, React, Node.js, MongoDB, Git",
+Senior Embedded Software Engineer,CodeHarbor,London,Senior,"C++, Linux, Git",
+Junior Full Stack Developer,DataBridge,Istanbul,Junior,"JavaScript, TypeScript, React, Node.js, MongoDB",
+Python Developer,Skyline Apps,Vienna,Mid-Level,"Python, Django, PostgreSQL, Docker, Git, AWS",
+Backend Engineer,Tekna Solutions,Remote,Mid-Level,"Python, FastAPI, PostgreSQL, Docker, AWS",
+Frontend Developer,Bytecraft,Hamburg,Mid-Level,"JavaScript, TypeScript, React, Git","€72,500"
+Senior Frontend Developer,CodeHarbor,Ankara,Senior,"TypeScript, React, Git","$112,500"
+Frontend Developer,Pixelwave,Berlin,Mid-Level,"JavaScript, TypeScript, React","€52,500"
+.NET Developer,Pixelwave,Remote,Mid-Level,"Azure, SQL, AWS","€70,000"
+AI Engineer,Pixelwave,Vienna,Mid-Level,"Python, AI, Docker","€75,000"
+Flask Developer,NovaSoft,London,Mid-Level,"Python, SQL, Linux",
+Junior DevOps Engineer,Finlytics,Remote,Junior,"Docker, AWS, Linux, Go",
+Embedded Software Engineer,Orbitly,Paris,Mid-Level,"C++, Linux, Git","€50,000"
+Machine Learning Engineer,Finlytics,Munich,Mid-Level,"Python, AI, Docker, AWS, Kubernetes",
+Junior Data Analyst,Orbitly,Berlin,Junior,"Python, SQL, Git",
+Junior Flask Developer,Northwind Data,Ankara,Junior,"Python, Flask, SQL, Linux","$60,000"
+Junior Software Engineer,Quantix Labs,Hamburg,Junior,"Go, PostgreSQL, Docker","€67,500"
+Java Developer,NovaSoft,Berlin,Mid-Level,"Java, Docker, Kubernetes","€65,000"
+Machine Learning Engineer,MedTrack,Remote,Mid-Level,"Python, AI, Docker, AWS, Kubernetes, SQL",
+.NET Developer,Bytecraft,Hamburg,Mid-Level,"C#, Azure, SQL","€50,000"
+Data Engineer,Pixelwave,Berlin,Mid-Level,"Python, SQL, AWS, Docker, Linux","€65,000"
+Junior Embedded Software Engineer,Tekna Solutions,Berlin (Remote),Junior,"C++, Linux",
+.NET Developer,Finlytics,London,Mid-Level,"C#, Azure, SQL",
+Java Developer,Tekna Solutions,Paris,Mid-Level,"Java, SQL, Docker, Kubernetes, Git","€72,500"
+Senior Data Engineer,Bytecraft,Zurich,Senior,"Python, SQL, AWS, Docker, Linux","€87,500"
+Frontend Developer,CodeHarbor,Istanbul,Mid-Level,"JavaScript, TypeScript, React, Git","$50,000"
+Senior Java Developer,CloudNest,Paris,Senior,"Java, Docker, SQL","€82,500"
+Data Engineer,Finlytics,Berlin,Mid-Level,"Python, SQL, AWS, Docker, Linux","€55,000"
+Junior Machine Learning Engineer,Tekna Solutions,Hamburg,Junior,"Python, Docker, Kubernetes",
+Junior Machine Learning Engineer,Quantix Labs,London,Junior,"Python, AI, Docker, AWS, Kubernetes","€57,500"
+Junior Python Developer,NovaSoft,Berlin (Remote),Junior,"Python, Django, PostgreSQL, Docker, AWS",
+Flask Developer,MedTrack,Ankara,Mid-Level,"Python, SQL, Linux",
+Junior AI Engineer,Bytecraft,Remote,Junior,"Python, AI, Docker, AWS",
+Python Developer,Quantix Labs,Istanbul,Mid-Level,"Python, Django, PostgreSQL","€72,500"
+Junior Data Engineer,CodeHarbor,Hamburg,Junior,"Python, SQL, AWS, Docker, Linux",
+Junior Frontend Developer,Northwind Data,Remote,Junior,"JavaScript, TypeScript, React, Git",
+Software Engineer,CodeHarbor,Zurich,Mid-Level,"Go, PostgreSQL, Docker, Kubernetes, Linux",
+Software Engineer,NovaSoft,Hamburg,Mid-Level,"Go, PostgreSQL, Kubernetes","€50,000"
+Senior DevOps Engineer,Pixelwave,Berlin (Remote),Senior,"Docker, Kubernetes, AWS, Linux, Go, SQL","£75,000"
+Junior Backend Engineer,Lumen AI,Vienna,Junior,"Python, FastAPI, PostgreSQL, Docker, AWS",
