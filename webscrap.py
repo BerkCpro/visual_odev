@@ -134,10 +134,7 @@ class JobScraper:
             return
 
         skills = self.extract_skills(f"{title} {text}")
-        tech_words = (
-            "developer", "engineer", "software", "data",
-            "devops", "backend", "frontend",
-        )
+        tech_words = ("developer", "engineer", "software", "data", "devops", "backend", "frontend",)
         is_tech_title = any(w in title.lower() for w in tech_words)
 
         if skills == "General" and not is_tech_title:

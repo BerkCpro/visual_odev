@@ -6,9 +6,7 @@ from webscrap import Job, JobScraper
 from visualizer import JobVisualizer
 import webbrowser
 
-# CSV seçerken uygulamanın bulunduğu klasör açılsın
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
 
 class JobApp:
 
@@ -26,8 +24,6 @@ class JobApp:
     self.create_widgets()
 
   def setup_styles(self):
-    # "clam" teması buton renklerini macOS dahil her sistemde gösterir.
-    # (macOS'ta tk.Button arka plan rengini yok sayar, beyaz yazı görünmez.)
     style = ttk.Style(self.root)
     style.theme_use("clam")
     colors = {
@@ -52,28 +48,16 @@ class JobApp:
     style.configure("TButton", padding=(8, 4))
 
   def create_widgets(self):
-    # 1. ÜST PANEL: Veri Çekme ve Filtreleme
     top_frame = tk.Frame(self.root, padx=10, pady=10)
     top_frame.pack(fill="x")
 
-    ttk.Button(
-        top_frame,
-        text="Fetch Live Jobs",
-        command=self.load_jobs,
-        style="Green.TButton",
-    ).pack(side="left", padx=(0, 5))
+    ttk.Button(top_frame, text="Fetch Live Jobs", command=self.load_jobs, style="Green.TButton").pack(side="left", padx=(0, 5))
 
-    ttk.Button(
-        top_frame, text="Load CSV", command=self.load_csv
-    ).pack(side="left", padx=(0, 15))
+    ttk.Button(top_frame, text="Load CSV", command=self.load_csv ).pack(side="left", padx=(0, 15))
 
-    tk.Label(top_frame, text="Search (Skill / City / Title):").pack(
-        side="left"
-    )
+    tk.Label(top_frame, text="Search (Skill / City / Title):").pack(side="left")
     self.search_var = tk.StringVar()
-    tk.Entry(top_frame, textvariable=self.search_var, width=20).pack(
-        side="left", padx=5
-    )
+    tk.Entry(top_frame, textvariable=self.search_var, width=20).pack(side="left", padx=5)
 
     tk.Label(top_frame, text="Level:").pack(side="left", padx=(10, 0))
     self.level_var = tk.StringVar(value="All")
@@ -86,12 +70,8 @@ class JobApp:
     )
     level_box.pack(side="left", padx=5)
 
-    ttk.Button(top_frame, text="Filter", command=self.apply_filters, width=7).pack(
-        side="left", padx=4
-    )
-    ttk.Button(top_frame, text="Reset", command=self.reset_filters, width=7).pack(
-        side="left"
-    )
+    ttk.Button(top_frame, text="Filter", command=self.apply_filters, width=7).pack(side="left", padx=4)
+    ttk.Button(top_frame, text="Reset", command=self.reset_filters, width=7).pack(side="left")
 
     ttk.Button(
         top_frame,
@@ -100,7 +80,6 @@ class JobApp:
         style="Red.TButton",
     ).pack(side="right")
 
-    # 2. ORTA PANEL: İş İlanları Tablosu
     table_frame = tk.Frame(self.root, padx=10)
     table_frame.pack(fill="both", expand=True)
 
@@ -155,24 +134,13 @@ class JobApp:
     )
     skill_box.pack(side="left", padx=5)
 
-    ttk.Button(
-        bottom_frame,
-        text="Companion Skills Graph",
-        command=self.show_skill_graph,
-        style="Purple.TButton",
-    ).pack(side="left", padx=5)
+    ttk.Button(bottom_frame,text="Companion Skills Graph",command=self.show_skill_graph,style="Purple.TButton",).pack(side="left", padx=5)
 
-    ttk.Button(
-        bottom_frame, text="Export to CSV", command=self.export_csv
-    ).pack(side="right")
+    ttk.Button(bottom_frame, text="Export to CSV", command=self.export_csv).pack(side="right")
 
-    # DURUM ÇUBUĞU
-    self.status_var = tk.StringVar(
-        value="Ready. Click 'Fetch Live Jobs' or 'Load CSV' to start."
-    )
-    tk.Label(
-        self.root, textvariable=self.status_var, anchor="w", relief="sunken", padx=8
-    ).pack(fill="x")
+    self.status_var = tk.StringVar(value="Ready. Click 'Fetch Live Jobs' or 'Load CSV' to start.")
+
+    tk.Label(self.root, textvariable=self.status_var, anchor="w", relief="sunken", padx=8).pack(fill="x")
 
   def load_jobs(self):
     self.status_var.set("Fetching live jobs, please wait...")
@@ -184,8 +152,7 @@ class JobApp:
       messagebox.showerror("Error", f"Failed to fetch jobs:\n{e}")
       self.status_var.set("Error while fetching jobs.")
       return
-
-    # İnternet yoksa ya da site cevap vermezse eldeki veriyi silme
+    
     if not jobs:
       messagebox.showwarning(
           "Warning",
@@ -201,7 +168,6 @@ class JobApp:
     self.status_var.set(f"Loaded {len(self.all_jobs)} jobs successfully.")
 
   def load_csv(self, path=None):
-    """Bir CSV dosyasından iş ilanlarını okur ve tabloya yükler."""
     if path is None:
       path = filedialog.askopenfilename(
           initialdir=BASE_DIR,
@@ -261,8 +227,7 @@ class JobApp:
   def sort_by_column(self, col):
     if not self.filtered_jobs:
       return
-
-    # Aynı başlığa tekrar basılırsa yönü tersine çevir (A-Z <-> Z-A)
+    
     if self.sort_col == col:
       self.sort_reverse = not self.sort_reverse
     else:
@@ -270,20 +235,17 @@ class JobApp:
       self.sort_reverse = False
 
     if col == "Salary":
-      # Maaşı olanları sayısal sırala, boş ("-") olanları hep alta at
       with_salary = [j for j in self.filtered_jobs if j.salary is not None]
       no_salary = [j for j in self.filtered_jobs if j.salary is None]
       with_salary.sort(key=lambda j: j.salary, reverse=self.sort_reverse)
       self.filtered_jobs = with_salary + no_salary
     else:
-      # Diğer tüm sütunları alfabetik sırala
       attr = col.lower()
       self.filtered_jobs.sort(
           key=lambda j: getattr(j, attr).lower(),
           reverse=self.sort_reverse,
       )
 
-    # Hangi sütunun sıralı olduğunu göstermek için başlığa ok koy
     for c in self.tree["columns"]:
       arrow = ""
       if c == col:

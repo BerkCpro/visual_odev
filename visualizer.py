@@ -13,12 +13,10 @@ class JobVisualizer:
       print("Grafik için veri bulunamadı.")
       return False
 
-    # 1. En çok istenen teknolojiler
     all_skills = self.df["Skills"].str.split(", ").explode()
     all_skills = all_skills[all_skills != "General"]
     top_skills = all_skills.value_counts().head(10).sort_values()
-
-    # 2. En çok ilan olan konumlar
+    
     locations = self.df["Location"]
     locations = locations[locations != "Not specified"]
     locations = locations.str.replace(r"\s*\(Remote\)", "", regex=True)
@@ -27,8 +25,7 @@ class JobVisualizer:
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     fig.suptitle(
         f"Software Job Market Overview ({len(self.df)} Jobs)",
-        fontsize=13,
-        fontweight="bold",
+        fontsize=13, fontweight="bold",
     )
 
     axes[0].barh(top_skills.index, top_skills.values, color="#3498DB")
@@ -66,9 +63,7 @@ class JobVisualizer:
       print(f"'{selected_skill}' için yeterli yan beceri verisi bulunamadı.")
       return False
 
-    top_related = sorted(
-        related_counts.items(), key=lambda x: x[1], reverse=True
-    )[:7]
+    top_related = sorted(related_counts.items(), key=lambda x: x[1], reverse=True )[:7]
     names = [item[0] for item in top_related]
     counts = [item[1] for item in top_related]
 
@@ -88,7 +83,6 @@ class JobVisualizer:
     plt.tight_layout()
     plt.show()
     return True
-
 
 if __name__ == "__main__":
   from webscrap import JobScraper
