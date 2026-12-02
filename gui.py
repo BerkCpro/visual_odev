@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from webscrap import Job, JobScraper
 from visualizer import JobVisualizer
+import webbrowser
 
 # CSV seçerken uygulamanın bulunduğu klasör açılsın
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -125,6 +126,7 @@ class JobApp:
 
     self.tree.pack(side="left", fill="both", expand=True)
     scrollbar.pack(side="right", fill="y")
+    self.tree.bind("<Double-1>", self.open_job_url)
 
     # 3. ALT PANEL: Grafikler ve CSV Dışa Aktarma
     bottom_frame = tk.Frame(self.root, padx=10, pady=10)
@@ -143,19 +145,10 @@ class JobApp:
         bottom_frame,
         textvariable=self.skill_var,
         values=[
-            "Python",
-            "JavaScript",
-            "TypeScript",
-            "React",
-            "SQL",
-            "PostgreSQL",
-            "Docker",
-            "Kubernetes",
-            "AWS",
-            "Java",
-            "C#",
-            "Go",
-            "AI",
+            "Python", "JavaScript", "TypeScript", "React", "Node.js",
+            "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes",
+            "AWS", "Azure", "Linux", "Git", "Django", "Flask",
+            "FastAPI", "Java", "C#", "C++", "Go", "AI",
         ],
         state="readonly",
         width=13,
@@ -186,7 +179,7 @@ class JobApp:
     self.root.update()
 
     try:
-      jobs = JobScraper().scrape_all(pages=2)
+      jobs = JobScraper().scrape_all(pages=3)
     except Exception as e:
       messagebox.showerror("Error", f"Failed to fetch jobs:\n{e}")
       self.status_var.set("Error while fetching jobs.")
@@ -238,7 +231,7 @@ class JobApp:
     for row in self.tree.get_children():
       self.tree.delete(row)
 
-    for job in job_list:
+    for idx, job in enumerate(job_list):
       salary_text = job.salary_text()
       self.tree.insert(
           "",
@@ -252,6 +245,18 @@ class JobApp:
               salary_text,
           ),
       )
+
+  def open_job_url(self,event):
+    row_id = self.tree.identify_row(event.y)
+    if not row_id:
+      return
+
+    idx = self.tree.index(row_id)
+    job = self.filtered_jobs[idx]
+    if job.url:
+      webbrowser.open(job.url)
+    else:
+      messagebox.showinfo("Info", "No website link is available for this job listing.")
 
   def sort_by_column(self, col):
     if not self.filtered_jobs:
@@ -361,9 +366,8 @@ class JobApp:
 
     with open(file_path, "w", newline="", encoding="utf-8-sig") as f:
       writer = csv.writer(f)
-      writer.writerow(
-          ["Title", "Company", "Location", "Level", "Skills", "Salary"]
-      )
+      writer.writerow(["Title", "Company", "Location", "Level", "Skills", "Salary"])
+
       for job in self.filtered_jobs:
         writer.writerow([
             job.title,
@@ -372,6 +376,7 @@ class JobApp:
             job.level,
             job.skills,
             job.salary_text() if job.salary else "",
+            job.url
         ])
 
     messagebox.showinfo("Saved", "Filtered jobs exported to CSV!")
