@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 
 
 class Job:
-    def __init__(self, title, company, location, level, skills, salary, currency=""):
+    def __init__(self, title, company, location, level, skills, salary, currency="", url =""):
         self.title = title
         self.company = company
         self.location = location
@@ -12,6 +12,7 @@ class Job:
         self.skills = skills
         self.salary = salary
         self.currency = currency
+        self.url = url
 
     def salary_text(self):
         if self.salary:
@@ -27,6 +28,7 @@ class Job:
             "Skills": self.skills,
             "Salary": self.salary,
             "Currency": self.currency,
+            "URL": self.url,
         }
 
     @classmethod
@@ -49,8 +51,9 @@ class Job:
         location = (row.get("Location") or "").strip() or "Not specified"
         level = (row.get("Level") or "").strip() or "Mid-Level"
         skills = (row.get("Skills") or "").strip() or "General"
+        url = (row.get("URL") or "").strip()
 
-        return cls(title, company, location, level, skills, salary, currency)
+        return cls(title, company, location, level, skills, salary, currency,url)
 
     def __str__(self):
         sal = self.salary_text() if self.salary else "Belirtilmemiş"
@@ -121,7 +124,7 @@ class JobScraper:
 
         return None, ""
 
-    def add_job(self, title, company, location, text):
+    def add_job(self, title, company, location, text,url = ""):
         title = self.clean(title)
         company = self.clean(company)
         location = self.clean(location) or "Not specified"
@@ -143,7 +146,7 @@ class JobScraper:
         self.seen.add(key)
         level = self.detect_level(title)
         salary, currency = self.extract_salary(text)
-        self.jobs.append(Job(title, company, location, level, skills, salary, currency))
+        self.jobs.append(Job(title, company, location, level, skills, salary, currency, url))
 
     def scrape_python_org(self):
         res = requests.get("https://www.python.org/jobs/",headers=self.headers,timeout=15,)
@@ -153,10 +156,15 @@ class JobScraper:
         soup = BeautifulSoup(res.text, "html.parser")
         for card in soup.select("ol.list-recent-jobs li"):
             span = card.select_one("span.listing-company-name")
+            link = span.find("a") if span else None
             if not span or not span.find("a"):
                 continue
 
-            title = span.find("a").get_text(strip=True)
+            link = span.find("a")
+            title = link.get_text(strip=True)
+            href = link.get("href","")
+            job_url = f"https://www.python.org{href}" if href.startswith("/") else href
+
             full_text = span.get_text(" ", strip=True)
             company = full_text.replace(title, "", 1).strip()
             if company.startswith("New "):
@@ -167,7 +175,7 @@ class JobScraper:
             loc_text = loc.get_text() if loc else ""
             tags_text = tags.get_text() if tags else ""
 
-            self.add_job(title, company, loc_text, tags_text)
+            self.add_job(title, company, loc_text, tags_text, job_url)
 
     def scrape_arbeitnow(self, pages):
         for page in range(1, pages + 1):
@@ -191,6 +199,7 @@ class JobScraper:
                     item.get("company_name"),
                     loc,
                     f"{tags} {desc}",
+                    item.get("url", ""),
                 )
 
     def scrape_all(self, pages=2):
