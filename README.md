@@ -71,5 +71,5 @@ python visualizer.py
 ## Team
 
 - Berk ([@BerkCpro](https://github.com/BerkCpro))
-- Miray Şahin
+- Miray Şahin ([@miiiray](https://github.com/miiiray))
 - Enes Meric Tükenmez ([@enismero](https://github.com/enismero))
